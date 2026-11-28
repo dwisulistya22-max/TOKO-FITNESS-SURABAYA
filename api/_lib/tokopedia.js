@@ -337,10 +337,10 @@ export async function uploadTtsImage(imageUrl, useCase = 'MAIN_IMAGE') {
   const fd = new FormData();
   fd.append('data', new Blob([buf], { type: ctype }), `img.${ext}`);
   fd.append('use_case', useCase);
+  // Catatan: endpoint upload TIDAK menerima shop_cipher (TikTok menolak param tambahan).
   const json = await ttsFetch('/product/202309/images/upload', {
     method: 'POST',
     formData: fd,
-    params: { shop_cipher: await getTtsShopCipher() },
   });
   const uri = json.data && json.data.uri;
   if (!uri) throw new Error('Upload gambar tidak mengembalikan data.uri.');
