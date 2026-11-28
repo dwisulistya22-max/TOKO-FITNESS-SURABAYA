@@ -112,7 +112,7 @@ delete process.env.TOKOPEDIA_REFRESH_TOKEN;
 
 console.log('\n7) aksi tak dikenal & method salah:');
 r = await call({ action: 'nonsense' });
-check('action tak dikenal → 404 + daftar', r.statusCode === 404 && /products, categories, warehouses, dryrun, sync, inventory/.test(r.body.error || ''), JSON.stringify(r.body));
+check('action tak dikenal → 404 + daftar', r.statusCode === 404 && /products, shops, tokeninfo, categories, warehouses, dryrun, sync, inventory/.test(r.body.error || ''), JSON.stringify(r.body));
 r = await call({ action: 'sync', method: 'GET' });
 check('sync GET → 405 (sebelum gate)', r.statusCode === 405, `status=${r.statusCode}`);
 r = await call({ action: 'refresh', method: 'GET' });

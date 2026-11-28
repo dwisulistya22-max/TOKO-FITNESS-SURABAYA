@@ -151,6 +151,47 @@ async function handleAuthGo(req, res) {
   return res.status(302).end();
 }
 
+/* ── Diagnostik admin: shops (tes scope seller.authorization.info murni) ── */
+
+async function handleShopsDiag(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Gunakan GET.' });
+  const gate = checkAdminKey(req, null);
+  if (!gate.ok) return res.status(gate.code).json({ ok: false, error: gate.error });
+  try {
+    const j = await ttsFetch('/authorization/202309/shops');
+    const shops = (j.data && j.data.shops) || [];
+    return res.status(200).json({
+      ok: true,
+      count: shops.length,
+      shops: shops.map((s) => ({ code: s.code, name: s.name || s.shop_name || '', cipher: String(s.cipher || '').slice(0, 10) + '…' })),
+    });
+  } catch (e) {
+    return res.status(200).json({ ok: false, error: String((e && e.message) || e).slice(0, 400) });
+  }
+}
+
+/* ── Diagnostik admin: identitas token di env (prefix saja, bukan token utuh) ── */
+
+async function handleTokenInfo(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Gunakan GET.' });
+  const gate = checkAdminKey(req, null);
+  if (!gate.ok) return res.status(gate.code).json({ ok: false, error: gate.error });
+  const at = String(process.env.TOKOPEDIA_ACCESS_TOKEN || '').trim();
+  const rt = String(process.env.TOKOPEDIA_REFRESH_TOKEN || '').trim();
+  const exp = String(process.env.TOKOPEDIA_ACCESS_TOKEN_EXPIRE_IN || '').trim();
+  const expMs = exp ? Number(exp) * 1000 : NaN;
+  return res.status(200).json({
+    ok: true,
+    access: { prefix: at.slice(0, 24), suffix: at.slice(-8), len: at.length },
+    refresh: { prefix: rt.slice(0, 24), suffix: rt.slice(-8), len: rt.length },
+    expire: exp || null,
+    expireDate: Number.isFinite(expMs) ? new Date(expMs).toISOString() : null,
+    daysLeft: Number.isFinite(expMs) ? Math.ceil((expMs - Date.now()) / 86400000) : null,
+  });
+}
+
 /* ── callback (Redirect URL terdaftar di Partner Center) ─────────────── */
 async function handleCallback(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -580,6 +621,10 @@ export default async function handler(req, res) {
       return handleAuthLink(req, res);
     case 'auth-go':
       return handleAuthGo(req, res);
+    case 'shops':
+      return handleShopsDiag(req, res);
+    case 'tokeninfo':
+      return handleTokenInfo(req, res);
     case 'callback':
       return handleCallback(req, res);
     case 'refresh':
@@ -600,7 +645,7 @@ export default async function handler(req, res) {
       res.setHeader('Cache-Control', 'no-store');
       return res.status(404).json({
         ok: false,
-        error: `Endpoint /api/tokopedia/${action || '?'} tidak dikenal. Tersedia: status, auth-link, auth-go, callback, refresh, products, categories, warehouses, dryrun, sync, inventory.`,
+        error: `Endpoint /api/tokopedia/${action || '?'} tidak dikenal. Tersedia: status, auth-link, auth-go, callback, refresh, products, shops, tokeninfo, categories, warehouses, dryrun, sync, inventory.`,
       });
   }
 }
