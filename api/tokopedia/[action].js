@@ -592,7 +592,12 @@ async function handleInventory(req, res) {
     const shopCipher = await getTtsShopCipher(true);
     // Body mengikuti pola inventory[] yang sama dengan create-product.
     // Kalau TikTok membalas error field, sesuaikan di sini (satu baris).
-    const payload = { skus: [{ id: skuId, inventory: [{ warehouse_id: warehouseId, quantity }] }] };
+    // INCREMENTAL: aman untuk sinkronisasi stok (dokumen resmi tidak menyarankan FULL/DEFAULT).
+    const mode = String(body.updateMode || 'INCREMENTAL').trim();
+    const payload = {
+      skus: [{ id: skuId, inventory: [{ warehouse_id: warehouseId, quantity }] }],
+      sku_warehouse_stock_update_mode: mode === 'FULL' ? 'FULL' : 'INCREMENTAL',
+    };
     // Path resmi (docv2 update-inventory-202309): /products/{product_id}/inventory/update
     const json = await ttsFetch(`/product/202309/products/${encodeURIComponent(productId)}/inventory/update`, {
       method: 'POST',
