@@ -617,6 +617,66 @@ async function handleInventory(req, res) {
   }
 }
 
+/* ── publish — kirim draft ke tinjauan TikTok (adminKey + confirm + lock) ──
+   Dokumen resmi: POST /product/202309/products/{id}/partial_edit
+   body { save_mode: "LISTING" } → produk DRAFT disubmit untuk audit/listing. */
+
+async function handlePublish(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Gunakan POST.' });
+
+  const body = req.body || {};
+  const gate = checkAdminKey(req, body);
+  if (!gate.ok) return res.status(401).json({ ok: false, error: gate.reason });
+
+  const status = ttsEnvStatus();
+  if (status.syncBlocked) {
+    return res.status(409).json({
+      ok: false,
+      error: status.syncEnabled
+        ? 'Kredensial/token belum lengkap — cek Status dulu.'
+        : 'Sinkron TikTok terkunci. Set TOKOPEDIA_SYNC_ENABLED=true di environment Vercel, lalu Redeploy.',
+      syncEnabled: status.syncEnabled,
+    });
+  }
+  if (body.confirm !== true) return res.status(400).json({ ok: false, error: 'Kirim ke tinjauan butuh confirm: true.' });
+
+  try {
+    const ids = (Array.isArray(body.productIds) ? body.productIds : [])
+      .map((x) => String(x || '').trim())
+      .filter(Boolean);
+    if (!ids.length) return res.status(400).json({ ok: false, error: 'productIds (array) wajib diisi.' });
+    if (ids.length > 15) return res.status(400).json({ ok: false, error: 'Maksimal15 productIds per panggilan.' });
+
+    const shopCipher = await getTtsShopCipher(true);
+    const results = [];
+    for (const id of ids) {
+      try {
+        const json = await ttsFetch(`/product/202309/products/${encodeURIComponent(id)}/partial_edit`, {
+          method: 'POST',
+          params: { shop_cipher: shopCipher },
+          body: { save_mode: 'LISTING' },
+        });
+        results.push({ productId: id, ok: true, audit: (json && json.data && json.data.audit && json.data.audit.status) || null });
+      } catch (err) {
+        results.push({ productId: id, ok: false, code: err.code ?? null, error: String(err.message || '').slice(0, 200) });
+      }
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    const okCount = results.filter((r) => r.ok).length;
+    return res.status(200).json({
+      ok: okCount > 0,
+      message: `${okCount}/${ids.length} produk dikirim ke tinjauan.`,
+      results,
+    });
+  } catch (err) {
+    console.error('[tokopedia/publish]', err.code || '', err.message);
+    return res.status(502).json({ ok: false, error: err.message, code: err.code ?? null, tiktokData: err.data ?? null });
+  }
+}
+
 /* ── router ─────────────────────────────────────────────────────────── */
 export default async function handler(req, res) {
   const action = String((req.query && req.query.action) || '').toLowerCase();
@@ -647,11 +707,13 @@ export default async function handler(req, res) {
       return handleSync(req, res);
     case 'inventory':
       return handleInventory(req, res);
+    case 'publish':
+      return handlePublish(req, res);
     default:
       res.setHeader('Cache-Control', 'no-store');
       return res.status(404).json({
         ok: false,
-        error: `Endpoint /api/tokopedia/${action || '?'} tidak dikenal. Tersedia: status, auth-link, auth-go, callback, refresh, products, shops, tokeninfo, categories, warehouses, dryrun, sync, inventory.`,
+        error: `Endpoint /api/tokopedia/${action || '?'} tidak dikenal. Tersedia: status, auth-link, auth-go, callback, refresh, products, shops, tokeninfo, categories, warehouses, dryrun, sync, inventory, publish.`,
       });
   }
 }
