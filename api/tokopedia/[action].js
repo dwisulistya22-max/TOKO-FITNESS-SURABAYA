@@ -735,6 +735,59 @@ async function handleImages(req, res) {
   }
 }
 
+/* ── delete — hapus draft produk usang (adminKey + confirm + lock) ──
+   DEL /product/202309/products/{id} — hapus permanen (hanya untuk draft tanpa riwayat jual). */
+async function handleDelete(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Gunakan POST.' });
+
+  const body = req.body || {};
+  const gate = checkAdminKey(req, body);
+  if (!gate.ok) return res.status(401).json({ ok: false, error: gate.reason });
+
+  const status = ttsEnvStatus();
+  if (status.syncBlocked) {
+    return res.status(409).json({
+      ok: false,
+      error: status.syncEnabled
+        ? 'Kredensial/token belum lengkap — cek Status dulu.'
+        : 'Sinkron TikTok terkunci. Set TOKOPEDIA_SYNC_ENABLED=true di environment Vercel, lalu Redeploy.',
+      syncEnabled: status.syncEnabled,
+    });
+  }
+  if (body.confirm !== true) return res.status(400).json({ ok: false, error: 'Hapus butuh confirm: true.' });
+
+  try {
+    const ids = (Array.isArray(body.productIds) ? body.productIds : [])
+      .map((x) => String(x || '').trim())
+      .filter(Boolean);
+    if (!ids.length) return res.status(400).json({ ok: false, error: 'productIds (array) wajib diisi.' });
+    if (ids.length > 20) return res.status(400).json({ ok: false, error: 'Maksimal 20 productIds per panggilan.' });
+
+    const shopCipher = await getTtsShopCipher(true);
+    const results = [];
+    for (const id of ids) {
+      try {
+        await ttsFetch(`/product/202309/products/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          params: { shop_cipher: shopCipher },
+        });
+        results.push({ productId: id, ok: true });
+      } catch (err) {
+        results.push({ productId: id, ok: false, code: err.code ?? null, error: String(err.message || '').slice(0, 200) });
+      }
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    const okCount = results.filter((r) => r.ok).length;
+    return res.status(200).json({ ok: okCount > 0, message: `${okCount}/${ids.length} produk dihapus.`, results });
+  } catch (err) {
+    console.error('[tokopedia/delete]', err.code || '', err.message);
+    return res.status(502).json({ ok: false, error: err.message, code: err.code ?? null });
+  }
+}
+
 /* ── router ─────────────────────────────────────────────────────────── */
 export default async function handler(req, res) {
   const action = String((req.query && req.query.action) || '').toLowerCase();
@@ -769,11 +822,13 @@ export default async function handler(req, res) {
       return handlePublish(req, res);
     case 'images':
       return handleImages(req, res);
+    case 'delete':
+      return handleDelete(req, res);
     default:
       res.setHeader('Cache-Control', 'no-store');
       return res.status(404).json({
         ok: false,
-        error: `Endpoint /api/tokopedia/${action || '?'} tidak dikenal. Tersedia: status, auth-link, auth-go, callback, refresh, products, shops, tokeninfo, categories, warehouses, dryrun, sync, inventory, publish, images.`,
+        error: `Endpoint /api/tokopedia/${action || '?'} tidak dikenal. Tersedia: status, auth-link, auth-go, callback, refresh, products, shops, tokeninfo, categories, warehouses, dryrun, sync, inventory, publish, images, delete.`,
       });
   }
 }
