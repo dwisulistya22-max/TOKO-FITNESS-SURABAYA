@@ -654,10 +654,15 @@ async function handlePublish(req, res) {
     const results = [];
     for (const id of ids) {
       try {
+        // extraByProduct opsional: mis. { [pid]: { main_images: [{ uri }] } } — field tambahan
+        // untuk partial_edit (mis. mengganti gambar sebelum submit). save_mode selalu LISTING.
+        const extra = (body.extraByProduct && typeof body.extraByProduct[id] === 'object' && body.extraByProduct[id])
+          ? body.extraByProduct[id]
+          : {};
         const json = await ttsFetch(`/product/202309/products/${encodeURIComponent(id)}/partial_edit`, {
           method: 'POST',
           params: { shop_cipher: shopCipher },
-          body: { save_mode: 'LISTING' },
+          body: { ...extra, save_mode: 'LISTING' },
         });
         results.push({ productId: id, ok: true, audit: (json && json.data && json.data.audit && json.data.audit.status) || null });
       } catch (err) {
@@ -674,6 +679,59 @@ async function handlePublish(req, res) {
   } catch (err) {
     console.error('[tokopedia/publish]', err.code || '', err.message);
     return res.status(502).json({ ok: false, error: err.message, code: err.code ?? null, tiktokData: err.data ?? null });
+  }
+}
+
+/* ── images — upload gambar (URL https) ke TikTok → uri (adminKey + confirm + lock) ──
+   Dipakai perbaikan produk yang ditolak validasi gambar (<300×300). */
+async function handleImages(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Gunakan POST.' });
+
+  const body = req.body || {};
+  const gate = checkAdminKey(req, body);
+  if (!gate.ok) return res.status(401).json({ ok: false, error: gate.reason });
+
+  const status = ttsEnvStatus();
+  if (status.syncBlocked) {
+    return res.status(409).json({
+      ok: false,
+      error: status.syncEnabled
+        ? 'Kredensial/token belum lengkap — cek Status dulu.'
+        : 'Sinkron TikTok terkunci. Set TOKOPEDIA_SYNC_ENABLED=true di environment Vercel, lalu Redeploy.',
+      syncEnabled: status.syncEnabled,
+    });
+  }
+  if (body.confirm !== true) return res.status(400).json({ ok: false, error: 'Upload gambar butuh confirm: true.' });
+
+  try {
+    const urls = (Array.isArray(body.urls) ? body.urls : [])
+      .map((u) => String(u || '').trim())
+      .filter((u) => /^https:\/\//i.test(u))
+      .slice(0, TTS_IMAGE_MAX_COUNT);
+    if (!urls.length) return res.status(400).json({ ok: false, error: 'urls (array https, maks 9) wajib diisi.' });
+
+    const results = [];
+    for (const url of urls) {
+      try {
+        results.push({ url, ok: true, uri: await uploadTtsImage(url) });
+      } catch (e) {
+        results.push({ url, ok: false, error: String(e.message || '').slice(0, 200), code: e.code ?? null });
+      }
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    const okCount = results.filter((r) => r.ok).length;
+    return res.status(200).json({
+      ok: okCount > 0,
+      message: `${okCount}/${urls.length} gambar ter-upload.`,
+      results,
+      uris: results.filter((r) => r.ok).map((r) => r.uri),
+    });
+  } catch (err) {
+    console.error('[tokopedia/images]', err.code || '', err.message);
+    return res.status(502).json({ ok: false, error: err.message, code: err.code ?? null });
   }
 }
 
@@ -709,11 +767,13 @@ export default async function handler(req, res) {
       return handleInventory(req, res);
     case 'publish':
       return handlePublish(req, res);
+    case 'images':
+      return handleImages(req, res);
     default:
       res.setHeader('Cache-Control', 'no-store');
       return res.status(404).json({
         ok: false,
-        error: `Endpoint /api/tokopedia/${action || '?'} tidak dikenal. Tersedia: status, auth-link, auth-go, callback, refresh, products, shops, tokeninfo, categories, warehouses, dryrun, sync, inventory, publish.`,
+        error: `Endpoint /api/tokopedia/${action || '?'} tidak dikenal. Tersedia: status, auth-link, auth-go, callback, refresh, products, shops, tokeninfo, categories, warehouses, dryrun, sync, inventory, publish, images.`,
       });
   }
 }
