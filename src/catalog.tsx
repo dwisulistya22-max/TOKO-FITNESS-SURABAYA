@@ -7,6 +7,7 @@ const PRODUCT_QUERY = encodeURIComponent(`*[_type == "product"] | order(_created
   _id, name, title, nama, price, description, specs, tag, rating, reviews,
   shopeeUrl, shopee, order, sortOrder, urutan,
   isFeatured, featured, isUnggulan, showOnHome,
+  "slug": coalesce(slug.current, ""),
   "mainImage": coalesce(image.asset->url, foto.asset->url, photo.asset->url, gambar.asset->url, ""),
   "galleryImages": coalesce(images[].asset->url, gallery[].asset->url, photos[].asset->url, []),
   "category": coalesce(category->title, category->name, kategori->title, kategori->name, category, kategori, "Umum")
@@ -14,6 +15,7 @@ const PRODUCT_QUERY = encodeURIComponent(`*[_type == "product"] | order(_created
 
 export type CatalogProduct = {
   id: string;
+  slug: string;
   name: string;
   price: number;
   description: string;
@@ -82,6 +84,7 @@ export const mapCatalogProduct = (item: any): CatalogProduct => {
     isFeatured: Boolean(rating >= 5 || item?.isFeatured || item?.featured || item?.isUnggulan),
     images,
     category: textValue(item?.category) || 'Umum',
+    slug: textValue(item?.slug),
     shopeeUrl: textValue(item?.shopeeUrl) || textValue(item?.shopee),
   };
 };

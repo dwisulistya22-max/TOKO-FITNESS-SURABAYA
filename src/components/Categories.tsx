@@ -53,6 +53,7 @@ const Categories = ({ onSelectCategory }: any) => {
       const query = encodeURIComponent(`*[_type in ["category", "kategori", "categories"]] {
         _id,
         "title": coalesce(title, name, nama, ""),
+        "slug": slug.current,
         "description": coalesce(description, deskripsi, ""),
         "order": coalesce(order, sortOrder, urutan, 99),
         "image": coalesce(
@@ -81,6 +82,7 @@ const Categories = ({ onSelectCategory }: any) => {
               .map((item: any, idx: number) => ({
                 id: item._id || `cat-${idx}`,
                 title: item.title,
+                slug: item.slug || '',
                 description: item.description || 'Peralatan fitness berkualitas tinggi.',
                 order: Number(item.order !== undefined ? item.order : idx + 1),
                 image: item.image || DEFAULT_CATEGORIES[idx % DEFAULT_CATEGORIES.length]?.image
@@ -136,9 +138,13 @@ const Categories = ({ onSelectCategory }: any) => {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {categories.map((cat) => (
-              <div
+              <a
                 key={cat.id}
-                onClick={() => handleCategoryClick(cat.title)}
+                href={cat.slug ? `/kategori/${cat.slug}/` : '/kategori/'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleCategoryClick(cat.title);
+                }}
                 className="group relative h-96 rounded-3xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col justify-end p-6"
               >
                 <img
@@ -158,7 +164,7 @@ const Categories = ({ onSelectCategory }: any) => {
                     Lihat Semua <ArrowRight size={14} />
                   </div>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         )}

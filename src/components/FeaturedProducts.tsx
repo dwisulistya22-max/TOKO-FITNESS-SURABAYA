@@ -286,8 +286,9 @@ const FeaturedProducts = ({ activeCategory = 'Semua' }: any) => {
             ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {displayProducts.map((p: any) => (
-                <div
+                <a
                   key={p.id}
+                  href={p.slug ? `/produk/${p.slug}/` : '/produk/'}
                   id={productDomId(p.id)}
                   ref={(el) => {
                     if (!el || highlightId !== p.id) return;
@@ -355,13 +356,17 @@ const FeaturedProducts = ({ activeCategory = 'Semua' }: any) => {
                   <div className="p-6 pt-0">
                     <button
                       type="button"
-                      onClick={() => openDetail(p)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openDetail(p);
+                      }}
                       className="w-full bg-gray-900 hover:bg-red-600 text-white py-3 rounded-xl text-xs font-bold transition-all shadow-md"
                     >
                       Detail & Galeri
                     </button>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
             )}
