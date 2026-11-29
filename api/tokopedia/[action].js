@@ -766,20 +766,23 @@ async function handleDelete(req, res) {
     if (!ids.length) return res.status(400).json({ ok: false, error: 'productIds (array) wajib diisi.' });
     if (ids.length > 20) return res.status(400).json({ ok: false, error: 'Maksimal 20 productIds per panggilan.' });
 
+    // Dokumen resmi: DEL /product/202309/products — body { product_ids: []string } (maks 20).
     const shopCipher = await getTtsShopCipher(true);
-    const results = [];
-    for (const id of ids) {
-      try {
-        await ttsFetch(`/product/202309/products/${encodeURIComponent(id)}`, {
-          method: 'DELETE',
-          params: { shop_cipher: shopCipher },
-        });
-        results.push({ productId: id, ok: true });
-      } catch (err) {
-        results.push({ productId: id, ok: false, code: err.code ?? null, error: String(err.message || '').slice(0, 200) });
-      }
-      await new Promise((r) => setTimeout(r, 400));
+    const json = await ttsFetch('/product/202309/products', {
+      method: 'DELETE',
+      params: { shop_cipher: shopCipher },
+      body: { product_ids: ids },
+    });
+    // Sukses = code 0; kegagalan per id muncul di data.errors[] dengan detail.product_id.
+    const errs = (json && json.data && Array.isArray(json.data.errors)) ? json.data.errors : [];
+    const errById = {};
+    for (const e of errs) {
+      const pid = e && e.detail && e.detail.product_id ? String(e.detail.product_id) : '';
+      if (pid) errById[pid] = { code: e.code ?? null, error: String(e.message || '').slice(0, 200) };
     }
+    const results = ids.map((id) => (errById[id]
+      ? { productId: id, ok: false, ...errById[id] }
+      : { productId: id, ok: true }));
     const okCount = results.filter((r) => r.ok).length;
     return res.status(200).json({ ok: okCount > 0, message: `${okCount}/${ids.length} produk dihapus.`, results });
   } catch (err) {
