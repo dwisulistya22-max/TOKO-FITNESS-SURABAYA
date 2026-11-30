@@ -4,7 +4,7 @@
  * Dijalankan otomatis setelah `vite build` (lihat package.json → scripts.build)
  */
 import { createClient } from '@sanity/client';
-import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -156,6 +156,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
     <nav style="display:flex;gap:18px;align-items:center">
       <a class="lnk" href="/kategori/">Kategori</a>
       <a class="lnk" href="/produk/">Semua Produk</a>
+      <a class="lnk" href="/panduan/">Panduan</a>
       <a class="btn" href="https://wa.me/${WA_DEFAULT}?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20bertanya%20tentang%20produk" target="_blank" rel="noopener">Chat WhatsApp</a>
     </nav>
   </div>
@@ -177,6 +178,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
         <li><a href="/">Beranda</a></li>
         <li><a href="/kategori/">Kategori Produk</a></li>
         <li><a href="/produk/">Semua Produk</a></li>
+        <li><a href="/panduan/">Panduan &amp; Tips</a></li>
       </ul>
     </div>
     <div>
@@ -202,6 +204,51 @@ const crumb = (parts) =>
         : `<a href="${p.url}">${esc(p.name)}</a><span>›</span>`
     )
     .join('')}</nav>`;
+
+/* ── Panduan (blog SEO): frontmatter + markdown mini ── */
+function parseFrontmatter(raw) {
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const meta = {};
+  if (m) {
+    for (const line of m[1].split('\n')) {
+      const i = line.indexOf(':');
+      if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    }
+  }
+  return { meta, body: (m ? m[2] : raw).trim() };
+}
+
+function mdToHtml(md) {
+  const e = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inline = (s) =>
+    e(s)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" style="color:#dc2626;font-weight:700">$1</a>');
+  const out = [];
+  let inList = false;
+  for (const raw of md.split('\n')) {
+    const line = raw.trim();
+    if (!line) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      continue;
+    }
+    if (line.startsWith('### ')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<h3>${inline(line.slice(4))}</h3>`);
+    } else if (line.startsWith('## ')) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<h2>${inline(line.slice(3))}</h2>`);
+    } else if (line.startsWith('- ')) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push(`<li>${inline(line.slice(2))}</li>`);
+    } else {
+      if (inList) { out.push('</ul>'); inList = false; }
+      out.push(`<p>${inline(line)}</p>`);
+    }
+  }
+  if (inList) out.push('</ul>');
+  return out.join('\n');
+}
 
 const card = (p, catSlug) => `
 <a class="card" href="/produk/${p.slug}/">
@@ -494,14 +541,110 @@ ${
     );
   }
 
+  /* =====4b. Panduan (blog SEO) ===== */
+  const PANDUAN_DIR = join(__dirname, '..', 'content', 'panduan');
+  const panduanList = [];
+  if (existsSync(PANDUAN_DIR)) {
+    const files = readdirSync(PANDUAN_DIR).filter((f) => f.endsWith('.md')).sort();
+    for (const f of files) {
+      const { meta, body } = parseFrontmatter(readFileSync(join(PANDUAN_DIR, f), 'utf8'));
+      if (!meta.slug || !meta.title) {
+        console.warn(`⚠ panduan ${f}: slug/title kosong — dilewati`);
+        continue;
+      }
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const date = meta.date || todayStr;
+      const canonical = `${SITE}/panduan/${meta.slug}/`;
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: meta.title,
+        description: meta.description || '',
+        datePublished: date,
+        dateModified: date,
+        inLanguage: 'id',
+        author: { '@type': 'Organization', name: 'Toko Fitness Surabaya', url: SITE },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Toko Fitness Surabaya',
+          logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
+        },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+        image: `${SITE}/og-image.jpg`,
+      };
+      const bodyHtml = `
+<span class="tag">Panduan</span>
+<h1>${esc(meta.title)}</h1>
+<p class="lead">${esc(meta.description || '')}</p>
+<div class="desc">${mdToHtml(body)}</div>
+<div class="cta-row">
+  <a class="btn" href="/produk/">Lihat Semua Produk</a>
+  <a class="btn ghost" href="https://wa.me/${WA_DEFAULT}?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20bertanya" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+</div>`;
+      writePage(`panduan/${meta.slug}`, page({
+        title: `${meta.title} | Toko Fitness Surabaya`,
+        description: meta.description || meta.title,
+        canonical,
+        jsonLd,
+        body: bodyHtml,
+        breadcrumbHtml: crumb([
+          { name: 'Beranda', url: '/' },
+          { name: 'Panduan', url: '/panduan/' },
+          { name: meta.title },
+        ]),
+      }));
+      panduanList.push({ slug: meta.slug, title: meta.title, description: meta.description || '', date });
+    }
+  }
+
+  // Hub /panduan/
+  const hubCards = panduanList
+    .map(
+      (g) => `
+    <a class="card" href="/panduan/${g.slug}/" style="padding:20px;display:block">
+      <div class="cat">Panduan</div>
+      <div class="nm" style="-webkit-line-clamp:3">${esc(g.title)}</div>
+      <p class="lead" style="font-size:13px;margin:8px 0 0">${esc(g.description)}</p>
+    </a>`
+    )
+    .join('');
+  writePage('panduan', page({
+    title: 'Panduan Alat Fitness & Tips Olahraga | Toko Fitness Surabaya',
+    description:
+      'Kumpulan panduan memilih, merawat, dan membeli alat fitness — tips treadmill, home gym, dumbbell, sepeda statis, dan olahraga di rumah.',
+    canonical: `${SITE}/panduan/`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Panduan Alat Fitness',
+      url: `${SITE}/panduan/`,
+      inLanguage: 'id',
+      about: { '@type': 'Organization', name: 'Toko Fitness Surabaya', url: SITE },
+      hasPart: panduanList.map((g) => ({
+        '@type': 'Article',
+        headline: g.title,
+        url: `${SITE}/panduan/${g.slug}/`,
+        datePublished: g.date,
+      })),
+    },
+    body: `
+<span class="tag">Panduan &amp; Tips</span>
+<h1>Panduan Alat Fitness</h1>
+<p class="lead">Tips memilih, merawat, dan membeli alat fitness — dari treadmill hingga home gym. Ditulis untuk pemula yang ingin olahraga di rumah tanpa salah beli.</p>
+<div class="grid">${hubCards}</div>`,
+    breadcrumbHtml: crumb([{ name: 'Beranda', url: '/' }, { name: 'Panduan' }]),
+  }));
+
   /* =====5. Sitemap ===== */
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${SITE}/`, priority: '1.0' },
     { loc: `${SITE}/produk/`, priority: '0.9' },
     { loc: `${SITE}/kategori/`, priority: '0.9' },
+    { loc: `${SITE}/panduan/`, priority: '0.8' },
     ...categories.map((c) => ({ loc: `${SITE}/kategori/${c.slug}/`, priority: '0.8' })),
     ...products.map((p) => ({ loc: `${SITE}/produk/${p.slug}/`, priority: '0.7', lastmod: (p._updatedAt || '').slice(0, 10) })),
+    ...panduanList.map((g) => ({ loc: `${SITE}/panduan/${g.slug}/`, priority: '0.6', lastmod: g.date })),
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -519,7 +662,7 @@ ${urls
   writeFileSync(join(DIST, 'sitemap.xml'), sitemap);
 
   console.log(
-    `✅ generate-pages: ${products.length} produk + ${categories.length} kategori +2 hub + sitemap (${urls.length} URL)`
+    `✅ generate-pages: ${products.length} produk + ${categories.length} kategori +2 hub + ${panduanList.length} panduan + sitemap (${urls.length} URL)`
   );
 }
 

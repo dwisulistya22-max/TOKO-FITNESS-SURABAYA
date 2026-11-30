@@ -93,6 +93,7 @@ const Footer = ({ onLogin }: { onLogin: () => void }) => {
               <li><a href="#hero" className="hover:text-red-500 transition-colors">Beranda</a></li>
               <li><a href="#products" className="hover:text-red-500 transition-colors">Produk</a></li>
               <li><a href="#categories" className="hover:text-red-500 transition-colors">Kategori</a></li>
+              <li><a href="/panduan/" className="hover:text-red-500 transition-colors">Panduan &amp; Tips</a></li>
               <li><a href="#marketplace" className="hover:text-red-500 transition-colors">Shopee, Lazada & Marketplace</a></li>
             </ul>
           </div>
