@@ -10,7 +10,7 @@ export const STORE_CONFIG = {
   // Link publik toko Lazada (bukan sellercenter). Sesuaikan slug toko jika berbeda.
   lazada: "https://www.lazada.co.id/shop/vyokhg3h",
   tokopedia: "https://tokopedia.com/toko-fitness-surabaya",
-  tiktok: "",
+  tiktok: "https://www.tiktok.com/@tokofitnesssurabaya",
   hero: {
     title: "KUALITAS GYM PROFESIONAL DI RUMAH ANDA",
     subtitle: "Pusat penyedia alat fitness terlengkap dan terpercaya di Surabaya.",
