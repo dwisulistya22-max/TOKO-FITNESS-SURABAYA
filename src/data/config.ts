@@ -9,7 +9,7 @@ export const STORE_CONFIG = {
   shopee: "https://shopee.co.id/fitnesssurabaya",
   // Link publik toko Lazada (bukan sellercenter). Sesuaikan slug toko jika berbeda.
   lazada: "https://www.lazada.co.id/shop/vyokhg3h",
-  tokopedia: "",
+  tokopedia: "https://tokopedia.com/toko-fitness-surabaya",
   tiktok: "",
   hero: {
     title: "KUALITAS GYM PROFESIONAL DI RUMAH ANDA",
@@ -51,8 +51,8 @@ export const MARKETPLACES: MarketplaceConfig[] = [
     name: "Tokopedia",
     label: "Tokopedia",
     url: STORE_CONFIG.tokopedia,
-    live: false,
-    description: "Toko Tokopedia sedang disiapkan. Chat WhatsApp untuk order atau cek stok.",
+    live: true,
+    description: "Toko resmi di Tokopedia —291 produk, pembayaran aman & kirim dari Surabaya.",
   },
   {
     id: "tiktok",

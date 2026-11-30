@@ -34,7 +34,7 @@ const faqs = [
   {
     question: "Apakah harga di website sama dengan di Shopee atau Lazada?",
     answer:
-      "Harga bisa berbeda karena ada promo platform di Shopee dan Lazada. Tokopedia & TikTok Shop segera hadir. Untuk harga terbaik dan paket lengkap (termasuk ongkir/pasang), hubungi kami langsung.",
+      "Harga bisa berbeda karena ada promo platform di Shopee, Lazada, dan Tokopedia. Untuk harga terbaik dan paket lengkap (termasuk ongkir/pasang), hubungi kami langsung.",
   },
   {
     question: "Apakah ada showroom yang bisa dikunjungi?",

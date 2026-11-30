@@ -16,12 +16,12 @@ const MarketplaceSection = () => {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase italic tracking-tight text-gray-900 mb-4">
             Kami Juga Ada di{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-orange-500 to-amber-400">
-              Shopee & Lazada
+              Shopee, Lazada & Tokopedia
             </span>
           </h2>
           <p className="text-gray-500 text-sm sm:text-base leading-relaxed">
             Belanja alat fitness original lewat marketplace favorit Anda. Voucher, cicilan, COD, dan gratis ongkir platform tetap berlaku.
-            Tokopedia & TikTok Shop segera menyusul.
+            Tokopedia kini sudah aktif; TikTok Shop segera menyusul.
           </p>
         </div>
 
