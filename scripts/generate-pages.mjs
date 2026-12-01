@@ -157,6 +157,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
       <a class="lnk" href="/kategori/">Kategori</a>
       <a class="lnk" href="/produk/">Semua Produk</a>
       <a class="lnk" href="/panduan/">Panduan</a>
+      <a class="lnk" href="/harga/">Harga</a>
       <a class="btn" href="https://wa.me/${WA_DEFAULT}?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20bertanya%20tentang%20produk" target="_blank" rel="noopener">Chat WhatsApp</a>
     </nav>
   </div>
@@ -179,6 +180,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
         <li><a href="/kategori/">Kategori Produk</a></li>
         <li><a href="/produk/">Semua Produk</a></li>
         <li><a href="/panduan/">Panduan &amp; Tips</a></li>
+        <li><a href="/harga/">Daftar Harga</a></li>
       </ul>
     </div>
     <div>
@@ -635,6 +637,100 @@ ${
     breadcrumbHtml: crumb([{ name: 'Beranda', url: '/' }, { name: 'Panduan' }]),
   }));
 
+  /* =====4c. Harga (SEO transactional) ===== */
+  const HARGA_DIR = join(__dirname, '..', 'content', 'harga');
+  const hargaList = [];
+  if (existsSync(HARGA_DIR)) {
+    const files = readdirSync(HARGA_DIR).filter((f) => f.endsWith('.md')).sort();
+    for (const f of files) {
+      const { meta, body } = parseFrontmatter(readFileSync(join(HARGA_DIR, f), 'utf8'));
+      if (!meta.slug || !meta.title) {
+        console.warn(`⚠ harga ${f}: slug/title kosong — dilewati`);
+        continue;
+      }
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const date = meta.date || todayStr;
+      const canonical = `${SITE}/harga/${meta.slug}/`;
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: meta.title,
+        description: meta.description || '',
+        datePublished: date,
+        dateModified: date,
+        inLanguage: 'id',
+        author: { '@type': 'Organization', name: 'Toko Fitness Surabaya', url: SITE },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Toko Fitness Surabaya',
+          logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
+        },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+        image: `${SITE}/og-image.jpg`,
+      };
+      const bodyHtml = `
+<span class="tag">Daftar Harga</span>
+<h1>${esc(meta.title)}</h1>
+<p class="lead">${esc(meta.description || '')}</p>
+<div class="desc">${mdToHtml(body)}</div>
+<div class="cta-row">
+  <a class="btn" href="/produk/">Lihat Semua Produk</a>
+  <a class="btn ghost" href="https://wa.me/${WA_DEFAULT}?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20bertanya%20harga" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+</div>`;
+      writePage(`harga/${meta.slug}`, page({
+        title: `${meta.title} | Toko Fitness Surabaya`,
+        description: meta.description || meta.title,
+        canonical,
+        jsonLd,
+        body: bodyHtml,
+        breadcrumbHtml: crumb([
+          { name: 'Beranda', url: '/' },
+          { name: 'Harga', url: '/harga/' },
+          { name: meta.title },
+        ]),
+      }));
+      hargaList.push({ slug: meta.slug, title: meta.title, description: meta.description || '', date });
+    }
+  }
+
+  // Hub /harga/
+  const hargaCards = hargaList
+    .map(
+      (g) => `
+    <a class="card" href="/harga/${g.slug}/" style="padding:20px;display:block">
+      <div class="cat">Daftar Harga</div>
+      <div class="nm" style="-webkit-line-clamp:3">${esc(g.title)}</div>
+      <p class="lead" style="font-size:13px;margin:8px 0 0">${esc(g.description)}</p>
+    </a>`
+    )
+    .join('');
+  writePage('harga', page({
+    title: 'Daftar Harga Alat Fitness Surabaya | Toko Fitness Surabaya',
+    description:
+      'Harga treadmill, sepeda statis, dumbbell, rubber flooring, dan home gym di Surabaya — rentang harga terbaru, garansi resmi, kirim & pasang.',
+    canonical: `${SITE}/harga/`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Daftar Harga Alat Fitness',
+      url: `${SITE}/harga/`,
+      inLanguage: 'id',
+      about: { '@type': 'Organization', name: 'Toko Fitness Surabaya', url: SITE },
+      hasPart: hargaList.map((g) => ({
+        '@type': 'Article',
+        headline: g.title,
+        url: `${SITE}/harga/${g.slug}/`,
+        datePublished: g.date,
+      })),
+    },
+    body: `
+<span class="tag">Daftar Harga</span>
+<h1>Daftar Harga Alat Fitness</h1>
+<p class="lead">Rentang harga terbaru treadmill, sepeda statis, dumbbell, rubber flooring, dan home gym di Toko Fitness Surabaya. Harga dapat berubah menurut promo — konfirmasi via WhatsApp untuk penawaran terbaik.</p>
+<div class="grid">${hargaCards}</div>`,
+    breadcrumbHtml: crumb([{ name: 'Beranda', url: '/' }, { name: 'Harga' }]),
+  }));
+
   /* =====5. Sitemap ===== */
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
@@ -642,9 +738,11 @@ ${
     { loc: `${SITE}/produk/`, priority: '0.9' },
     { loc: `${SITE}/kategori/`, priority: '0.9' },
     { loc: `${SITE}/panduan/`, priority: '0.8' },
+    { loc: `${SITE}/harga/`, priority: '0.8' },
     ...categories.map((c) => ({ loc: `${SITE}/kategori/${c.slug}/`, priority: '0.8' })),
     ...products.map((p) => ({ loc: `${SITE}/produk/${p.slug}/`, priority: '0.7', lastmod: (p._updatedAt || '').slice(0, 10) })),
     ...panduanList.map((g) => ({ loc: `${SITE}/panduan/${g.slug}/`, priority: '0.6', lastmod: g.date })),
+    ...hargaList.map((g) => ({ loc: `${SITE}/harga/${g.slug}/`, priority: '0.7', lastmod: g.date })),
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -662,7 +760,7 @@ ${urls
   writeFileSync(join(DIST, 'sitemap.xml'), sitemap);
 
   console.log(
-    `✅ generate-pages: ${products.length} produk + ${categories.length} kategori +2 hub + ${panduanList.length} panduan + sitemap (${urls.length} URL)`
+    `✅ generate-pages: ${products.length} produk + ${categories.length} kategori +3 hub + ${panduanList.length} panduan + ${hargaList.length} harga + sitemap (${urls.length} URL)`
   );
 }
 
