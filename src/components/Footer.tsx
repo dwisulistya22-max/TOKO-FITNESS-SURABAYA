@@ -52,7 +52,7 @@ const Footer = ({ onLogin }: { onLogin: () => void }) => {
             </p>
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">Belanja juga di marketplace</p>
             <div className="flex flex-col gap-2">
-              {marketplaces.filter((item) => item.id === 'shopee' || item.id === 'lazada').map((item) => {
+              {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item) => {
                 const Icon = MARKETPLACE_ICONS[item.id];
                 const theme = MARKETPLACE_THEME[item.id];
                 return (
@@ -63,27 +63,10 @@ const Footer = ({ onLogin }: { onLogin: () => void }) => {
                     rel="noopener noreferrer"
                     className={`inline-flex items-center justify-center gap-2 ${theme.bg} ${theme.hover} text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-lg transition-all transform hover:-translate-y-0.5`}
                   >
-                    <Icon className="w-4 h-4" /> {item.label} <ExternalLink size={14} />
+                    <Icon className="w-4 h-4" /> {item.live ? item.label : `${item.name} Soon`} <ExternalLink size={14} />
                   </a>
                 );
               })}
-              <div className="flex flex-wrap gap-2 pt-1">
-                {marketplaces.filter((item) => item.id === 'tokopedia' || item.id === 'tiktok').map((item) => {
-                  const Icon = MARKETPLACE_ICONS[item.id];
-                  const theme = MARKETPLACE_THEME[item.id];
-                  return (
-                    <a
-                      key={item.id}
-                      href={marketplaceHref(item)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1.5 ${theme.bg} ${theme.hover} text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase`}
-                    >
-                      <Icon className="w-3.5 h-3.5" /> {item.live ? item.label : `${item.name} Soon`}
-                    </a>
-                  );
-                })}
-              </div>
             </div>
           </div>
 
