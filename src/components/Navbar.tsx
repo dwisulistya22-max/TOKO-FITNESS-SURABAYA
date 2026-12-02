@@ -152,7 +152,7 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                   <Phone size={15} /> Hubungi Kami
                 </a>
 
-                <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end gap-1.5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-end">
+                <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end gap-1.5 sm:flex-row sm:items-start">
                   {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item, index) => {
                     const Icon = MARKETPLACE_ICONS[item.id];
                     const isSmall = false; // seragam: keempat tombol satu ukuran
