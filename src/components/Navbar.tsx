@@ -152,10 +152,10 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                   <Phone size={15} /> Hubungi Kami
                 </a>
 
-                <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end gap-1.5 sm:flex-row sm:items-start">
+                <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end gap-1.5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-end">
                   {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item, index) => {
                     const Icon = MARKETPLACE_ICONS[item.id];
-                    const isSmall = item.id === 'tokopedia' || item.id === 'tiktok';
+                    const isSmall = false; // seragam: keempat tombol satu ukuran
                     const P = {
                       shopee: {
                         label: 'Beli di Shopee Official',
@@ -183,7 +183,7 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                       },
                     } as const;
                     const p = P[item.id as keyof typeof P];
-                    const size = isSmall ? 'px-1.5 py-0.5 text-[7px] sm:text-[9px] border' : 'px-3 py-1 text-[9px] sm:text-[11px] border-2';
+                    const size = 'px-2.5 py-1 text-[9px] sm:text-[10px] border min-w-[108px] sm:min-w-[128px] justify-center';
                     return (
                       <motion.a
                         key={item.id}
