@@ -79,7 +79,7 @@ const Footer = ({ onLogin }: { onLogin: () => void }) => {
                       rel="noopener noreferrer"
                       className={`inline-flex items-center gap-1.5 ${theme.bg} ${theme.hover} text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase`}
                     >
-                      <Icon className="w-3.5 h-3.5" /> {item.name} Soon
+                      <Icon className="w-3.5 h-3.5" /> {item.live ? item.label : `${item.name} Soon`}
                     </a>
                   );
                 })}
