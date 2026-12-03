@@ -112,8 +112,8 @@ const Hero = () => {
             <img
               src={logoUrl}
               alt="Toko Fitness Surabaya Official Logo"
-              className="relative h-32 sm:h-44 lg:h-52 w-auto object-contain rounded-2xl mix-blend-screen drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]"
-              style={{ filter: 'drop-shadow(0 0 16px rgba(125,211,252,0.45))' }}
+              className="relative h-32 sm:h-44 lg:h-52 w-auto object-contain rounded-2xl drop-shadow-[0_10px_25px_rgba(0,0,0,0.95)]"
+              style={{ filter: 'drop-shadow(0 0 6px rgba(0,0,0,0.8)) drop-shadow(0 0 14px rgba(125,211,252,0.45)) contrast(1.12) saturate(1.25)' }}
               onError={(e: any) => {
                 e.target.src = '/logo.png';
               }}
