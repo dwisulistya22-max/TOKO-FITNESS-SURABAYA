@@ -106,7 +106,8 @@ const Hero = () => {
                   }}
                 />
               ))}
-              <span className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-cyan-100 shadow-[0_0_16px_8px_rgba(165,243,252,0.75)]" />
+              {/* bias cahaya di titik lampu (tanpa titik putih padat) */}
+              <span className="absolute -bottom-5 left-1/2 h-16 w-28 -translate-x-1/2 rounded-full pointer-events-none bg-[radial-gradient(closest-side,rgba(186,250,252,0.55),rgba(103,232,249,0.25),transparent)] blur-md" />
             </div>
             <img
               src={logoUrl}
