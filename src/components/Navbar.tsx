@@ -153,66 +153,42 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                 </a>
 
                 <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end gap-1.5 sm:flex-row sm:items-start">
-                  {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item, index) => {
-                    const Icon = MARKETPLACE_ICONS[item.id];
-                    const isSmall = false; // seragam: keempat tombol satu ukuran
-                    const P = {
-                      shopee: {
-                        label: 'Beli di Shopee Official',
-                        grad: 'bg-gradient-to-r from-amber-400 via-[#EE4D2D] to-red-600 border-yellow-300',
-                        ping: 'bg-yellow-200', dot: 'bg-yellow-300', icon: 'text-yellow-300', ext: 'text-yellow-200',
-                        glow: ['0px 0px 0px rgba(238, 77, 45, 0)', '0px 0px 18px rgba(238, 77, 45, 0.95)', '0px 0px 0px rgba(238, 77, 45, 0)'],
-                      },
-                      lazada: {
-                        label: 'Beli di Lazada Official',
-                        grad: 'bg-gradient-to-r from-[#F57224] via-[#0F146D] to-[#1a237e] border-orange-300',
-                        ping: 'bg-orange-200', dot: 'bg-orange-300', icon: 'text-orange-300', ext: 'text-orange-200',
-                        glow: ['0px 0px 0px rgba(245, 114, 36, 0)', '0px 0px 18px rgba(245, 114, 36, 0.95)', '0px 0px 0px rgba(245, 114, 36, 0)'],
-                      },
-                      tokopedia: {
-                        label: 'Beli di Tokopedia',
-                        grad: 'bg-gradient-to-r from-green-400 via-emerald-500 to-green-600 border-green-300',
-                        ping: 'bg-green-200', dot: 'bg-green-300', icon: 'text-green-300', ext: 'text-green-200',
-                        glow: ['0px 0px 0px rgba(5, 150, 105, 0)', '0px 0px 14px rgba(5, 150, 105, 0.95)', '0px 0px 0px rgba(5, 150, 105, 0)'],
-                      },
-                      tiktok: {
-                        label: 'Beli di TikTok Shop',
-                        grad: 'bg-gradient-to-r from-gray-900 via-black to-gray-800 border-cyan-300',
-                        ping: 'bg-cyan-200', dot: 'bg-cyan-300', icon: 'text-cyan-300', ext: 'text-cyan-200',
-                        glow: ['0px 0px 0px rgba(34, 211, 238, 0)', '0px 0px 14px rgba(34, 211, 238, 0.95)', '0px 0px 0px rgba(34, 211, 238, 0)'],
-                      },
-                    } as const;
-                    const p = P[item.id as keyof typeof P];
-                    const size = 'px-2.5 py-1 text-[9px] sm:text-[10px] border min-w-[108px] sm:min-w-[128px] justify-center';
-                    return (
-                      <motion.a
-                        key={item.id}
-                        href={marketplaceHref(item)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        initial={{ scale: 0.9 }}
-                        animate={{
-                          scale: [1, 1.08, 1],
-                          boxShadow: p.glow,
-                        }}
-                        transition={{
-                          repeat: Infinity,
-                          duration: 1.2,
-                          delay: index * 0.15,
-                          ease: 'easeInOut',
-                        }}
-                        className={`inline-flex items-center gap-1.5 text-white font-black uppercase tracking-wider ${size} rounded-full shadow-2xl whitespace-nowrap cursor-pointer hover:scale-105 transition-transform ${p.grad}`}
-                      >
-                        <span className={`relative flex ${isSmall ? 'h-1.5 w-1.5' : 'h-2 w-2'}`}>
-                          <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${p.ping} opacity-90`}></span>
-                          <span className={`relative inline-flex rounded-full h-full w-full ${p.dot}`}></span>
-                        </span>
-                        <Icon className={`${isSmall ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5'} ${p.icon} animate-bounce`} />
-                        <span>{p.label}</span>
-                        <ExternalLink size={isSmall ? 8 : 11} className={p.ext} />
-                      </motion.a>
-                    );
-                  })}
+                  {/* SATU TOMBOL —4 logo marketplace (ringkas utk ponsel) */}
+                  <motion.div
+                    initial={{ scale: 0.9 }}
+                    animate={{
+                      scale: [1, 1.06, 1],
+                      boxShadow: [
+                        '0px 0px 0px rgba(56, 189, 248, 0)',
+                        '0px 0px 16px rgba(56, 189, 248, 0.75)',
+                        '0px 0px 0px rgba(56, 189, 248, 0)',
+                      ],
+                    }}
+                    transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
+                    className="inline-flex items-center gap-2.5 sm:gap-3 bg-white/95 backdrop-blur px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-xl ring-1 ring-black/5"
+                  >
+                    {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item) => {
+                      const Icon = MARKETPLACE_ICONS[item.id];
+                      const color =
+                        item.id === 'shopee' ? 'text-[#EE4D2D]'
+                        : item.id === 'lazada' ? 'text-[#0F146D]'
+                        : item.id === 'tokopedia' ? 'text-[#42B549]'
+                        : 'text-[#111111]';
+                      return (
+                        <a
+                          key={item.id}
+                          href={marketplaceHref(item)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={item.label}
+                          aria-label={item.label}
+                          className={`flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-all hover:scale-110 hover:bg-black/5 active:scale-95 ${color}`}
+                        >
+                          <Icon className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
+                        </a>
+                      );
+                    })}
+                  </motion.div>
                 </div>
               </div>
 
