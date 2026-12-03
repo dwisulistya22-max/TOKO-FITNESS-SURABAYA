@@ -90,7 +90,7 @@ const Hero = () => {
             {/* LAMPU KARNAVAL — berputar menyorot dari bawah ke atas */}
             <div
               aria-hidden="true"
-              className="absolute left-1/2 bottom-0 h-[150%] w-0 pointer-events-none"
+              className="absolute left-[30%] -bottom-6 h-[180%] w-0 pointer-events-none"
             >
               {[0, 1, 2].map((i) => (
                 <span
