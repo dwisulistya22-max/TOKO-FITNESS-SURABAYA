@@ -167,15 +167,15 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                     transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
                     className="p-[2px] rounded-2xl shadow-xl bg-[linear-gradient(90deg,#EE4D2D_0%,#F57224_30%,#42B549_65%,#25F4EE_100%)]"
                   >
-                    <div className="flex flex-col items-center gap-1 bg-white rounded-2xl px-3.5 pt-2 pb-1.5">
+                    <div className="flex flex-col items-center gap-1 rounded-2xl px-3.5 pt-2 pb-1.5 bg-gradient-to-b from-[#152A3D] to-[#0A1522] ring-1 ring-[#5EC8E5]/25">
                       <div className="flex items-center gap-1.5 sm:gap-2">
                         {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item) => {
                           const Icon = MARKETPLACE_ICONS[item.id];
                           const chip =
-                            item.id === 'shopee' ? 'bg-[#EE4D2D]/10 text-[#EE4D2D]'
-                            : item.id === 'lazada' ? 'bg-[#0F146D]/10 text-[#0F146D]'
-                            : item.id === 'tokopedia' ? 'bg-[#42B549]/10 text-[#42B549]'
-                            : 'bg-[#111111]/10 text-[#111111]';
+                            item.id === 'shopee' ? 'bg-[#EE4D2D]/25 text-[#FF8A70]'
+                            : item.id === 'lazada' ? 'bg-[#4F6BFF]/30 text-[#9AA9FF]'
+                            : item.id === 'tokopedia' ? 'bg-[#42B549]/25 text-[#6FE07C]'
+                            : 'bg-white/12 text-white';
                           return (
                             <a
                               key={item.id}
@@ -191,7 +191,7 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                           );
                         })}
                       </div>
-                      <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.08em] text-gray-700 leading-none">
+                      <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.08em] text-[#C9EDFB] leading-none">
                         Kami ada di Marketplace
                       </span>
                     </div>
