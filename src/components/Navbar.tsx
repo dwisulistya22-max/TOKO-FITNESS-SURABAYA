@@ -154,18 +154,8 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
 
                 <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end">
                   {/* SATU TOMBOL —4 logo marketplace + label DI DALAM */}
-                  <motion.div
-                    initial={{ scale: 0.9 }}
-                    animate={{
-                      scale: [1, 1.05, 1],
-                      boxShadow: [
-                        '0px 0px 0px rgba(56, 189, 248, 0)',
-                        '0px 0px 16px rgba(56, 189, 248, 0.75)',
-                        '0px 0px 0px rgba(56, 189, 248, 0)',
-                      ],
-                    }}
-                    transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-                    className="p-[2px] rounded-2xl shadow-xl bg-[linear-gradient(90deg,#EE4D2D_0%,#F57224_30%,#42B549_65%,#25F4EE_100%)]"
+                  <div
+                    className="p-[2px] rounded-2xl shadow-[0_0_18px_rgba(56,189,248,0.45)] bg-[linear-gradient(90deg,#EE4D2D_0%,#F57224_30%,#42B549_65%,#25F4EE_100%)]"
                   >
                     <div className="flex flex-col items-center gap-1 rounded-2xl px-3.5 pt-2 pb-1.5 bg-gradient-to-b from-[#152A3D] to-[#0A1522] ring-1 ring-[#5EC8E5]/25">
                       <div className="flex items-center gap-1.5 sm:gap-2">
@@ -195,7 +185,7 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                         Kami ada di Marketplace
                       </span>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
 
