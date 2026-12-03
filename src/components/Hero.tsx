@@ -92,17 +92,21 @@ const Hero = () => {
               aria-hidden="true"
               className="absolute left-[30%] -bottom-6 h-[180%] w-0 pointer-events-none"
             >
-              {[0, 1, 2].map((i) => (
+              {[
+                { w: 'w-20 sm:w-24', op: 0.95, blur: 'blur-[5px]', dur: 3.6 },
+                { w: 'w-12 sm:w-14', op: 0.45, blur: 'blur-[7px]', dur: 4.4 },
+                { w: 'w-9 sm:w-10', op: 0.25, blur: 'blur-[8px]', dur: 5.2 },
+              ].map((b, i) => (
                 <span
                   key={i}
-                  className="absolute bottom-0 left-0 h-full w-14 sm:w-20 origin-bottom blur-[6px]"
+                  className={`absolute bottom-0 left-0 h-full ${b.w} ${b.blur} origin-bottom`}
                   style={{
                     background:
                       'linear-gradient(to top, rgba(186,250,252,0.9), rgba(103,232,249,0.4) 45%, rgba(56,189,248,0) 85%)',
                     clipPath: 'polygon(40% 100%, 60% 100%, 100% 0, 0 0)',
                     mixBlendMode: 'screen',
-                    animation: `carnivalSweep ${3.4 + i * 0.8}s ease-in-out ${i * 0.55}s infinite alternate`,
-                    opacity: 0.85,
+                    animation: `carnivalSweep ${b.dur}s ease-in-out ${i * 0.6}s infinite alternate`,
+                    opacity: b.op,
                   }}
                 />
               ))}
