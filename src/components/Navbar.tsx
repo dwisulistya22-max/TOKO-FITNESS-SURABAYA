@@ -153,7 +153,7 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                 </a>
 
                 <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end">
-                  {/* SATU TOMBOL —4 logo marketplace + label */}
+                  {/* SATU TOMBOL —4 logo marketplace + label DI DALAM */}
                   <motion.div
                     initial={{ scale: 0.9 }}
                     animate={{
@@ -165,35 +165,37 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                       ],
                     }}
                     transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-                    className="p-[2px] rounded-full shadow-xl bg-[linear-gradient(90deg,#EE4D2D_0%,#F57224_30%,#42B549_65%,#25F4EE_100%)]"
+                    className="p-[2px] rounded-2xl shadow-xl bg-[linear-gradient(90deg,#EE4D2D_0%,#F57224_30%,#42B549_65%,#25F4EE_100%)]"
                   >
-                    <div className="flex items-center gap-1.5 sm:gap-2 bg-white rounded-full px-2.5 sm:px-3 py-1.5">
-                      {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item) => {
-                        const Icon = MARKETPLACE_ICONS[item.id];
-                        const chip =
-                          item.id === 'shopee' ? 'bg-[#EE4D2D]/10 text-[#EE4D2D]'
-                          : item.id === 'lazada' ? 'bg-[#0F146D]/10 text-[#0F146D]'
-                          : item.id === 'tokopedia' ? 'bg-[#42B549]/10 text-[#42B549]'
-                          : 'bg-[#111111]/10 text-[#111111]';
-                        return (
-                          <a
-                            key={item.id}
-                            href={marketplaceHref(item)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={item.label}
-                            aria-label={item.label}
-                            className={`flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-all hover:scale-110 active:scale-95 ${chip}`}
-                          >
-                            <Icon className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
-                          </a>
-                        );
-                      })}
+                    <div className="flex flex-col items-center gap-1 bg-white rounded-2xl px-3.5 pt-2 pb-1.5">
+                      <div className="flex items-center gap-1.5 sm:gap-2">
+                        {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item) => {
+                          const Icon = MARKETPLACE_ICONS[item.id];
+                          const chip =
+                            item.id === 'shopee' ? 'bg-[#EE4D2D]/10 text-[#EE4D2D]'
+                            : item.id === 'lazada' ? 'bg-[#0F146D]/10 text-[#0F146D]'
+                            : item.id === 'tokopedia' ? 'bg-[#42B549]/10 text-[#42B549]'
+                            : 'bg-[#111111]/10 text-[#111111]';
+                          return (
+                            <a
+                              key={item.id}
+                              href={marketplaceHref(item)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={item.label}
+                              aria-label={item.label}
+                              className={`flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-all hover:scale-110 active:scale-95 ${chip}`}
+                            >
+                              <Icon className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
+                            </a>
+                          );
+                        })}
+                      </div>
+                      <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.08em] text-gray-700 leading-none">
+                        Kami ada di Marketplace
+                      </span>
                     </div>
                   </motion.div>
-                  <span className="mt-1 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]">
-                    Kami ada di Marketplace ↓
-                  </span>
                 </div>
               </div>
 
