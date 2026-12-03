@@ -87,15 +87,14 @@ const Hero = () => {
               aria-hidden="true"
               className="absolute -inset-5 sm:-inset-7 rounded-[2rem] pointer-events-none animate-pulse bg-[radial-gradient(closest-side,rgba(56,189,248,0.55),rgba(37,99,235,0.32),transparent_75%)] blur-xl"
             />
-            {/* LAMPU KARNAVAL — berputar menyorot dari bawah ke atas */}
+            {/* LAMPU KARNAVAL — DI BELAKANG logo (2 meredup) */}
             <div
               aria-hidden="true"
               className="absolute left-[30%] -bottom-6 h-[180%] w-0 pointer-events-none"
             >
               {[
-                { w: 'w-20 sm:w-24', op: 0.95, blur: 'blur-[5px]', dur: 3.6 },
-                { w: 'w-12 sm:w-14', op: 0.45, blur: 'blur-[7px]', dur: 4.4 },
-                { w: 'w-9 sm:w-10', op: 0.25, blur: 'blur-[8px]', dur: 5.2 },
+                { w: 'w-14 sm:w-16', op: 0.35, blur: 'blur-[7px]', dur: 4.0, delay: 0 },
+                { w: 'w-9 sm:w-10', op: 0.2, blur: 'blur-[8px]', dur: 5.0, delay: 0.7 },
               ].map((b, i) => (
                 <span
                   key={i}
@@ -105,12 +104,12 @@ const Hero = () => {
                       'linear-gradient(to top, rgba(186,250,252,0.9), rgba(103,232,249,0.4) 45%, rgba(56,189,248,0) 85%)',
                     clipPath: 'polygon(40% 100%, 60% 100%, 100% 0, 0 0)',
                     mixBlendMode: 'screen',
-                    animation: `carnivalSweep ${b.dur}s ease-in-out ${i * 0.6}s infinite alternate`,
+                    animation: `carnivalSweep ${b.dur}s ease-in-out ${b.delay}s infinite alternate`,
                     opacity: b.op,
                   }}
                 />
               ))}
-              {/* bias cahaya di titik lampu (tanpa titik putih padat) */}
+              {/* bias cahaya di titik lampu */}
               <span className="absolute -bottom-5 left-1/2 h-16 w-28 -translate-x-1/2 rounded-full pointer-events-none bg-[radial-gradient(closest-side,rgba(186,250,252,0.55),rgba(103,232,249,0.25),transparent)] blur-md" />
             </div>
             <img
@@ -122,6 +121,28 @@ const Hero = () => {
                 e.target.src = '/logo.png';
               }}
             />
+            {/* LAMPU KARNAVAL — DI DEPAN logo (1 terang + 1 redup) */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[30%] -bottom-6 h-[180%] w-0 pointer-events-none mix-blend-screen"
+            >
+              {[
+                { w: 'w-20 sm:w-24', op: 0.9, blur: 'blur-[5px]', dur: 3.6, delay: 0.2 },
+                { w: 'w-12 sm:w-14', op: 0.45, blur: 'blur-[7px]', dur: 4.6, delay: 1.0 },
+              ].map((b, i) => (
+                <span
+                  key={i}
+                  className={`absolute bottom-0 left-0 h-full ${b.w} ${b.blur} origin-bottom`}
+                  style={{
+                    background:
+                      'linear-gradient(to top, rgba(186,250,252,0.95), rgba(103,232,249,0.45) 45%, rgba(56,189,248,0) 85%)',
+                    clipPath: 'polygon(40% 100%, 60% 100%, 100% 0, 0 0)',
+                    animation: `carnivalSweep ${b.dur}s ease-in-out ${b.delay}s infinite alternate`,
+                    opacity: b.op,
+                  }}
+                />
+              ))}
+            </div>
           </motion.div>
 
           {/* 2. TULISAN JUDUL UTAMA */}
