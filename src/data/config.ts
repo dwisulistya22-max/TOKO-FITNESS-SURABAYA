@@ -59,8 +59,8 @@ export const MARKETPLACES: MarketplaceConfig[] = [
     name: "TikTok Shop",
     label: "TikTok Shop",
     url: STORE_CONFIG.tiktok,
-    live: true,
-    description: "Ikuti toko resmi kami di TikTok — update produk, video, dan live sale.",
+    live: false,
+    description: "TikTok Shop segera hadir. Tanyakan live sale & paket promo via WhatsApp.",
   },
 ];
 

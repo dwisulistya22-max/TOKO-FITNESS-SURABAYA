@@ -45,7 +45,7 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
           const res = await fetch(`https://${id}.api.sanity.io/v2024-01-01/data/query/${DATASET}?query=${query}`, { cache: 'no-store' });
           const data = await res.json();
           if (data?.result?.store?.logo) {
-            // logo: pakai lokal (transparan, tanpa kotak)
+            setLogoUrl(data.result.store.logo);
             break;
           }
         } catch (err) {
@@ -152,38 +152,10 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                   <Phone size={15} /> Hubungi Kami
                 </a>
 
-                <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end gap-1.5 sm:flex-row sm:items-start">
-                  {marketplaces.filter((item) => ['shopee', 'lazada', 'tokopedia', 'tiktok'].includes(item.id)).map((item, index) => {
+                <div className="absolute top-full mt-1.5 right-0 z-30 flex flex-col items-end gap-1.5 sm:flex-row">
+                  {marketplaces.filter((item) => item.id === 'shopee' || item.id === 'lazada').map((item, index) => {
                     const Icon = MARKETPLACE_ICONS[item.id];
-                    const isSmall = false; // seragam: keempat tombol satu ukuran
-                    const P = {
-                      shopee: {
-                        label: 'Beli di Shopee Official',
-                        grad: 'bg-gradient-to-r from-amber-400 via-[#EE4D2D] to-red-600 border-yellow-300',
-                        ping: 'bg-yellow-200', dot: 'bg-yellow-300', icon: 'text-yellow-300', ext: 'text-yellow-200',
-                        glow: ['0px 0px 0px rgba(238, 77, 45, 0)', '0px 0px 18px rgba(238, 77, 45, 0.95)', '0px 0px 0px rgba(238, 77, 45, 0)'],
-                      },
-                      lazada: {
-                        label: 'Beli di Lazada Official',
-                        grad: 'bg-gradient-to-r from-[#F57224] via-[#0F146D] to-[#1a237e] border-orange-300',
-                        ping: 'bg-orange-200', dot: 'bg-orange-300', icon: 'text-orange-300', ext: 'text-orange-200',
-                        glow: ['0px 0px 0px rgba(245, 114, 36, 0)', '0px 0px 18px rgba(245, 114, 36, 0.95)', '0px 0px 0px rgba(245, 114, 36, 0)'],
-                      },
-                      tokopedia: {
-                        label: 'Beli di Tokopedia',
-                        grad: 'bg-gradient-to-r from-green-400 via-emerald-500 to-green-600 border-green-300',
-                        ping: 'bg-green-200', dot: 'bg-green-300', icon: 'text-green-300', ext: 'text-green-200',
-                        glow: ['0px 0px 0px rgba(5, 150, 105, 0)', '0px 0px 14px rgba(5, 150, 105, 0.95)', '0px 0px 0px rgba(5, 150, 105, 0)'],
-                      },
-                      tiktok: {
-                        label: 'Beli di TikTok Shop',
-                        grad: 'bg-gradient-to-r from-gray-900 via-black to-gray-800 border-cyan-300',
-                        ping: 'bg-cyan-200', dot: 'bg-cyan-300', icon: 'text-cyan-300', ext: 'text-cyan-200',
-                        glow: ['0px 0px 0px rgba(34, 211, 238, 0)', '0px 0px 14px rgba(34, 211, 238, 0.95)', '0px 0px 0px rgba(34, 211, 238, 0)'],
-                      },
-                    } as const;
-                    const p = P[item.id as keyof typeof P];
-                    const size = 'px-2.5 py-1 text-[9px] sm:text-[10px] border min-w-[108px] sm:min-w-[128px] justify-center';
+                    const isShopee = item.id === 'shopee';
                     return (
                       <motion.a
                         key={item.id}
@@ -193,7 +165,17 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                         initial={{ scale: 0.9 }}
                         animate={{
                           scale: [1, 1.08, 1],
-                          boxShadow: p.glow,
+                          boxShadow: isShopee
+                            ? [
+                                '0px 0px 0px rgba(238, 77, 45, 0)',
+                                '0px 0px 18px rgba(238, 77, 45, 0.95)',
+                                '0px 0px 0px rgba(238, 77, 45, 0)',
+                              ]
+                            : [
+                                '0px 0px 0px rgba(245, 114, 36, 0)',
+                                '0px 0px 18px rgba(245, 114, 36, 0.95)',
+                                '0px 0px 0px rgba(245, 114, 36, 0)',
+                              ],
                         }}
                         transition={{
                           repeat: Infinity,
@@ -201,15 +183,19 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
                           delay: index * 0.15,
                           ease: 'easeInOut',
                         }}
-                        className={`inline-flex items-center gap-1.5 text-white font-black uppercase tracking-wider ${size} rounded-full shadow-2xl whitespace-nowrap cursor-pointer hover:scale-105 transition-transform ${p.grad}`}
+                        className={`inline-flex items-center gap-1.5 text-white font-black text-[9px] sm:text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow-2xl border-2 whitespace-nowrap cursor-pointer hover:scale-105 transition-transform ${
+                          isShopee
+                            ? 'bg-gradient-to-r from-amber-400 via-[#EE4D2D] to-red-600 border-yellow-300'
+                            : 'bg-gradient-to-r from-[#F57224] via-[#0F146D] to-[#1a237e] border-orange-300'
+                        }`}
                       >
-                        <span className={`relative flex ${isSmall ? 'h-1.5 w-1.5' : 'h-2 w-2'}`}>
-                          <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${p.ping} opacity-90`}></span>
-                          <span className={`relative inline-flex rounded-full h-full w-full ${p.dot}`}></span>
+                        <span className="relative flex h-2 w-2">
+                          <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isShopee ? 'bg-yellow-200' : 'bg-orange-200'} opacity-90`}></span>
+                          <span className={`relative inline-flex rounded-full h-2 w-2 ${isShopee ? 'bg-yellow-300' : 'bg-orange-300'}`}></span>
                         </span>
-                        <Icon className={`${isSmall ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5'} ${p.icon} animate-bounce`} />
-                        <span>{p.label}</span>
-                        <ExternalLink size={isSmall ? 8 : 11} className={p.ext} />
+                        <Icon className={`w-3.5 h-3.5 ${isShopee ? 'text-yellow-300' : 'text-orange-300'} animate-bounce`} />
+                        <span>{isShopee ? 'Beli di Shopee Official' : 'Beli di Lazada Official'}</span>
+                        <ExternalLink size={11} className={isShopee ? 'text-yellow-200' : 'text-orange-200'} />
                       </motion.a>
                     );
                   })}

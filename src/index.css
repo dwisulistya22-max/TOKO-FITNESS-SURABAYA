@@ -30,3 +30,11 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+
+/* LAMPU KARNAVAL — sapuan beam dari bawah ke atas di belakang logo */
+@keyframes carnivalSweep {
+  0% { transform: translateX(-50%) rotate(-28deg); opacity: 0.3; }
+  50% { opacity: 0.95; }
+  100% { transform: translateX(-50%) rotate(28deg); opacity: 0.3; }
+}
