@@ -82,11 +82,6 @@ const Hero = () => {
             transition={{ duration: 0.6 }}
             className="relative pt-2"
           >
-            {/* SINAR BELAKANG — menembus kisi-kisi logo */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-5 sm:-inset-7 rounded-[2rem] pointer-events-none animate-pulse bg-[radial-gradient(closest-side,rgba(56,189,248,0.55),rgba(37,99,235,0.32),transparent_75%)] blur-xl"
-            />
             {/* LAMPU KARNAVAL — DI BELAKANG logo (2 meredup) */}
             <div
               aria-hidden="true"
