@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import MarketplaceButtons from './MarketplaceButtons';
-import { useMarketplaces } from '../utils/marketplaces';
 
 const PROJECT_IDS = ['qi4rocc0', '856jrik3'];
 const DATASET = 'production';
@@ -11,7 +10,6 @@ const DEFAULT_BG = 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48
 const Hero = () => {
   const [logoUrl, setLogoUrl] = useState<string>('/logo.png');
   const [bgUrl, setBgUrl] = useState<string>(DEFAULT_BG);
-  const marketplaces = useMarketplaces();
 
   useEffect(() => {
     const fetchHeroData = async () => {
@@ -41,7 +39,7 @@ const Hero = () => {
 
           if (data?.result) {
             if (data.result.store?.logo) {
-              setLogoUrl(data.result.store.logo);
+              // logo: pakai lokal (transparan, tanpa kotak)
             }
             if (data.result.banner?.bgImage) {
               setBgUrl(data.result.banner.bgImage);
@@ -82,8 +80,13 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="pt-2"
+            className="relative pt-2"
           >
+            {/* SINAR BELAKANG — menembus kisi-kisi logo */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-5 sm:-inset-7 rounded-[2rem] pointer-events-none animate-pulse bg-[radial-gradient(closest-side,rgba(56,189,248,0.55),rgba(37,99,235,0.32),transparent_75%)] blur-xl"
+            />
             {/* LAMPU KARNAVAL — berputar menyorot dari bawah ke atas */}
             <div
               aria-hidden="true"
@@ -103,13 +106,13 @@ const Hero = () => {
                   }}
                 />
               ))}
-              {/* bohlam lampunya */}
               <span className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-cyan-100 shadow-[0_0_16px_8px_rgba(165,243,252,0.75)]" />
             </div>
             <img
               src={logoUrl}
               alt="Toko Fitness Surabaya Official Logo"
-              className="h-32 sm:h-44 lg:h-52 w-auto object-contain rounded-2xl drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]"
+              className="relative h-32 sm:h-44 lg:h-52 w-auto object-contain rounded-2xl mix-blend-screen drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]"
+              style={{ filter: 'drop-shadow(0 0 16px rgba(125,211,252,0.45))' }}
               onError={(e: any) => {
                 e.target.src = '/logo.png';
               }}
@@ -140,10 +143,8 @@ const Hero = () => {
           >
             {/* TULISAN DESKRIPSI */}
             <p className="text-gray-200 text-xs sm:text-sm max-w-2xl leading-relaxed font-medium drop-shadow">
-              Pusat penyedia alat fitness terlengkap dan terpercaya di Surabaya. Siap kirim & pasang langsung di rumah Anda. Tersedia juga di Shopee & Lazada.
+              Pusat penyedia alat fitness terlengkap dan terpercaya di Surabaya. Siap kirim & pasang langsung di rumah Anda. Tersedia juga di Shopee, Lazada, Tokopedia & TikTok.
             </p>
-
-            <MarketplaceButtons items={marketplaces.filter((item) => item.live)} variant="hero" />
 
             {/* BADGES SEJAJAR HORIZONTAL */}
             <div className="flex flex-row items-center gap-3 text-xs sm:text-sm text-white pt-1">
