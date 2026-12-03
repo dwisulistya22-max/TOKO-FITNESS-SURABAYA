@@ -80,12 +80,18 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="pt-2"
+            className="relative pt-2"
           >
+            {/* SINAR BELAKANG — menembus kisi-kisi logo */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-5 sm:-inset-7 rounded-[2rem] pointer-events-none animate-pulse bg-[radial-gradient(closest-side,rgba(56,189,248,0.55),rgba(37,99,235,0.32),transparent_75%)] blur-xl"
+            />
             <img
               src={logoUrl}
               alt="Toko Fitness Surabaya Official Logo"
-              className="h-32 sm:h-44 lg:h-52 w-auto object-contain rounded-2xl drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]"
+              className="relative h-32 sm:h-44 lg:h-52 w-auto object-contain rounded-2xl mix-blend-screen drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]"
+              style={{ filter: 'drop-shadow(0 0 16px rgba(125,211,252,0.45))' }}
               onError={(e: any) => {
                 e.target.src = '/logo.png';
               }}
