@@ -27,7 +27,7 @@ const Footer = ({ onLogin }: { onLogin: () => void }) => {
 
           if (data?.result?.store) {
             const storeData = data.result.store;
-            if (storeData.logo) setLogoUrl(storeData.logo);
+            // logo: pakai lokal (transparan, tanpa kotak)
             if (storeData.alamat) setAddress(storeData.alamat);
             break;
           }

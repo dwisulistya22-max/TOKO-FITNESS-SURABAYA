@@ -45,7 +45,7 @@ const Navbar = ({ cartCount = 0, onOpenCart, onSelectCategory }: any) => {
           const res = await fetch(`https://${id}.api.sanity.io/v2024-01-01/data/query/${DATASET}?query=${query}`, { cache: 'no-store' });
           const data = await res.json();
           if (data?.result?.store?.logo) {
-            setLogoUrl(data.result.store.logo);
+            // logo: pakai lokal (transparan, tanpa kotak)
             break;
           }
         } catch (err) {

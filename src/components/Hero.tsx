@@ -39,7 +39,7 @@ const Hero = () => {
 
           if (data?.result) {
             if (data.result.store?.logo) {
-              setLogoUrl(data.result.store.logo);
+              // logo: pakai lokal (transparan, tanpa kotak)
             }
             if (data.result.banner?.bgImage) {
               setBgUrl(data.result.banner.bgImage);
