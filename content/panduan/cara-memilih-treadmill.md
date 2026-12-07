@@ -38,3 +38,9 @@ Untuk rumahan, treadmill elektrik kisaran menengah sudah sangat cukup — yang t
 Pilih treadmill sesuai tujuan latihan, ukuran ruangan, dan siapa yang akan memakainya. Jangan tergoda fitur canggih yang tidak Anda butuhkan — fokus pada motor kuat, belt nyaman, dan garansi resmi.
 
 Masih bingung? [Tanya kami via WhatsApp](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20konsultasi%20pemilihan%20treadmill) — konsultasi gratis, kami bantu pilihkan sesuai budget dan ruangan Anda.
+
+## Artikel Terkait
+
+- [Treadmill Manual vs Elektrik](/panduan/treadmill-manual-vs-elektrik/)
+- [Perawatan Treadmill Rumahan](/panduan/perawatan-treadmill-rumahan/)
+- [Sepeda Statis vs Treadmill](/panduan/sepeda-statis-vs-treadmill/)

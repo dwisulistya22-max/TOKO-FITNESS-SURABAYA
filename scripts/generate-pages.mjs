@@ -186,10 +186,10 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
     <div>
       <h3>Kategori Populer</h3>
       <ul>
-        <li><a href="/kategori/treadmill-walking-pad/">Treadmill</a></li>
-        <li><a href="/kategori/commercial/">Commercial Fitness</a></li>
+        <li><a href="/kategori/treadmill/">Treadmill</a></li>
+        <li><a href="/kategori/sepeda-statis-and-crosstrainer/">Sepeda Statis &amp; Crosstrainer</a></li>
         <li><a href="/kategori/home-gym-and-bench-press/">Home Gym</a></li>
-        <li><a href="/kategori/dumbell-weight-plate/">Dumbbell</a></li>
+        <li><a href="/kategori/dumbbell-and-weight-plate/">Dumbbell</a></li>
       </ul>
     </div>
   </div>
@@ -263,6 +263,47 @@ const card = (p, catSlug) => `
 </a>`;
 
 /* ---------- main ---------- */
+/* ===== Peta panduan terkait per kategori (internal link SEO) ===== */
+const PANDUAN_LABEL = {
+  'cara-memilih-treadmill': 'Cara Memilih Treadmill',
+  'treadmill-manual-vs-elektrik': 'Treadmill Manual vs Elektrik',
+  'perawatan-treadmill-rumahan': 'Perawatan Treadmill Rumahan',
+  'sepeda-statis-vs-treadmill': 'Sepeda Statis vs Treadmill',
+  'cara-memilih-sepeda-statis': 'Cara Memilih Sepeda Statis',
+  'crosstrainer-vs-sepeda-statis': 'Crosstrainer vs Sepeda Statis',
+  'manfaat-sepeda-statis': 'Manfaat Sepeda Statis',
+  'cara-memilih-dumbbell': 'Cara Memilih Dumbbell',
+  'cara-memilih-kettlebell': 'Cara Memilih Kettlebell',
+  'home-gym-ruang-sempit': 'Home Gym Ruang Sempit',
+  'home-gym-rumahan-pemula': 'Home Gym untuk Pemula',
+  'gym-rumahan-budget-5-juta': 'Gym Rumah Budget5 Juta',
+  'alat-fitness-outdoor': 'Alat Fitness Outdoor',
+  'panduan-rubber-flooring-gym': 'Rubber Flooring Gym',
+  'perawatan-alat-fitness-rumahan': 'Perawatan Alat Fitness',
+  'alat-fitness-turunkan-berat-badan': 'Alat Fitness Turunkan Berat Badan',
+  'alat-fitness-terbaik-pemula': 'Alat Fitness Terbaik untuk Pemula',
+  'belanja-alat-fitness-surabaya': 'Belanja Alat Fitness Surabaya',
+};
+const PANDUAN_BY_CAT = {
+  treadmill: ['cara-memilih-treadmill', 'treadmill-manual-vs-elektrik', 'perawatan-treadmill-rumahan', 'sepeda-statis-vs-treadmill'],
+  'sepeda-statis-and-crosstrainer': ['cara-memilih-sepeda-statis', 'crosstrainer-vs-sepeda-statis', 'manfaat-sepeda-statis', 'alat-fitness-turunkan-berat-badan'],
+  'dumbbell-and-weight-plate': ['cara-memilih-dumbbell', 'cara-memilih-kettlebell', 'alat-fitness-turunkan-berat-badan'],
+  'home-gym-and-bench-press': ['home-gym-ruang-sempit', 'home-gym-rumahan-pemula', 'gym-rumahan-budget-5-juta', 'cara-memilih-dumbbell'],
+  'fitness-outdoor': ['alat-fitness-outdoor', 'alat-fitness-terbaik-pemula'],
+  'rubber-flooring': ['panduan-rubber-flooring-gym', 'perawatan-alat-fitness-rumahan', 'home-gym-ruang-sempit'],
+  commercial: ['alat-fitness-terbaik-pemula', 'cara-memilih-treadmill'],
+  accessories: ['alat-fitness-turunkan-berat-badan', 'alat-fitness-terbaik-pemula', 'cara-memilih-kettlebell'],
+  sparepart: ['perawatan-alat-fitness-rumahan', 'perawatan-treadmill-rumahan'],
+};
+const panduanSection = (catSlug) => {
+  const slugs = PANDUAN_BY_CAT[catSlug] || ['alat-fitness-terbaik-pemula', 'alat-fitness-turunkan-berat-badan'];
+  const links = slugs
+    .filter((s) => PANDUAN_LABEL[s])
+    .map((s) => `<a class="lnk" href="/panduan/${s}/" style="margin-right:14px">📖 ${PANDUAN_LABEL[s]}</a>`)
+    .join('');
+  return `<div style="margin:26px 0;padding:16px 20px;border:1px solid rgba(148,163,184,.35);border-radius:14px"><b style="font-size:14px;letter-spacing:.05em;text-transform:uppercase;opacity:.75">Panduan Terkait</b><div style="margin-top:8px;font-size:14px;line-height:2">${links}</div></div>`;
+};
+
 async function main() {
   if (!existsSync(DIST)) {
     console.error('dist/ tidak ada — jalankan `vite build` dulu.');
@@ -390,6 +431,7 @@ async function main() {
         ? `<div class="specs"><h2>Spesifikasi</h2><div class="specs-box">${esc(p.specs)}</div></div>`
         : ''
     }
+    <p style="margin-top:18px;font-size:14px">${(PANDUAN_BY_CAT[p.categorySlug] || ['alat-fitness-terbaik-pemula']).slice(0, 3).map((s) => `<a class="lnk" href="/panduan/${s}/" style="margin-right:12px">📖 ${PANDUAN_LABEL[s] || s}</a>`).join('')}</p>
     <div class="cta-row">
       <a class="btn" href="${waLink(p.name)}" target="_blank" rel="noopener">💬 Tanya via WhatsApp</a>
       <a class="btn ghost" href="${p.categorySlug ? `/kategori/${p.categorySlug}/` : '/produk/'}">Lihat ${p.categorySlug ? 'Kategori' : 'Semua'} Lainnya</a>
@@ -454,6 +496,7 @@ ${
 <h1>Jual ${esc(c.name)} di Surabaya</h1>
 <p class="lead">${esc(c.description || `${list.length} produk ${c.name} tersedia — garansi resmi, siap kirim & pasang di Surabaya, Sidoarjo, Gresik.`)}</p>
 <p class="lead" style="margin-bottom:22px"><b>${list.length} produk</b> tersedia di kategori ini.</p>
+${panduanSection(c.slug)}
 <div class="grid">${list.map((p) => card(p)).join('')}</div>`;
 
     writePage(

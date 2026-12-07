@@ -38,3 +38,8 @@ Untuk rumahan, [rubber flooring roll ukuran1×10m tebal8mm](/produk/rubber-floor
 Rubber flooring bukan aksesori — ia melindungi lantai, alat, dan telinga tetangga. Untuk home gym rumahan, tebal8–10 mm sudah sangat cukup; untuk yang lebih berat, pilih15 mm.
 
 Tidak yakin berapa tebal yang pas untuk ruangan Anda? [Tanya langsung](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20tanya%20rubber%20flooring) — kami bantu hitung kebutuhan roll atau tile berdasarkan ukuran ruangan.
+
+## Artikel Terkait
+
+- [Perawatan Alat Fitness](/panduan/perawatan-alat-fitness-rumahan/)
+- [Home Gym Ruang Sempit](/panduan/home-gym-ruang-sempit/)

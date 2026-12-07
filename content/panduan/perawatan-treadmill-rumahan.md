@@ -38,3 +38,9 @@ Pelumas khusus treadmill dioleskan ke **deck** (permukaan di bawah belt), bukan 
 Jika jarang dipakai, simpan di ruangan kering, tutup dengan pelindung debu, dan lepas steker dari colokan. Untuk treadmill lipat, pastikan area penyimpanan tidak lembap agar rangka tidak berkarat.
 
 Butuh suku cadang atau servis treadmill? Lihat [katalog treadmill kami](/kategori/treadmill/) atau [konsultasi via WhatsApp](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20servis%20treadmill) — kami bantu cek gejalanya.
+
+## Artikel Terkait
+
+- [Perawatan Alat Fitness](/panduan/perawatan-alat-fitness-rumahan/)
+- [Treadmill Manual vs Elektrik](/panduan/treadmill-manual-vs-elektrik/)
+- [Cara Memilih Treadmill](/panduan/cara-memilih-treadmill/)

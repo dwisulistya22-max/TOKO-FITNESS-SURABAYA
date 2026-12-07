@@ -43,3 +43,8 @@ Lihat rating toko, ulasan pembeli, dan panjang usaha toko. Toko yang sudah berta
 Belilah alat fitness di tempat yang bisa Anda datangi, bandingkan spesifikasi bukan hanya harga, dan pastikan garansinya jelas. Lihat [katalog lengkap produk kami](/produk/) atau datang langsung ke toko di kawasan Sambikerep, Surabaya.
 
 Masih ragu memilih? [Tanya dulu via WhatsApp](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20tanya%20sebelum%20beli%20alat%20fitness) — kami jawab jujur, termasuk kalau ada pilihan yang lebih cocok untuk Anda.
+
+## Artikel Terkait
+
+- [Alat Fitness Turunkan Berat Badan](/panduan/alat-fitness-turunkan-berat-badan/)
+- [Cara Memilih Treadmill](/panduan/cara-memilih-treadmill/)

@@ -39,3 +39,9 @@ Bagus untuk latihan fungsional dan kardio sekaligus. Mulai dari8–12 kg untuk p
 Belilah bertahap: **matras → dumbbell → bench → alat kardio → aksesori**. Dengan urutan ini, setiap pembelian langsung terpakai dan tidak ada alat yang menganggur. Jelajahi [semua produk kami](/produk/) untuk melihat spesifikasi dan harga tiap item.
 
 Butuh rekomendasi sesuai budget dan ruangan? [Chat WhatsApp kami](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20rekomendasi%20alat%20fitness%20pemula) — konsultasi gratis tanpa harus beli.
+
+## Artikel Terkait
+
+- [Alat Fitness Turunkan Berat Badan](/panduan/alat-fitness-turunkan-berat-badan/)
+- [Cara Memilih Dumbbell](/panduan/cara-memilih-dumbbell/)
+- [Home Gym Ruang Sempit](/panduan/home-gym-ruang-sempit/)

@@ -30,3 +30,9 @@ Kalau budget belum cukup sekaligus, beli bertahap:
 - Tanpa rencana latihan — tentukan jadwal3–4 kali seminggu sebelum beli.
 
 Siap memulai? Konsultasi gratis dengan kami via [WhatsApp](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20konsultasi%20gym%20rumahan%20budget%205%20juta) atau lihat [semua produk](/produk/).
+
+## Artikel Terkait
+
+- [Home Gym Ruang Sempit](/panduan/home-gym-ruang-sempit/)
+- [Cara Memilih Dumbbell](/panduan/cara-memilih-dumbbell/)
+- [Cara Memilih Kettlebell](/panduan/cara-memilih-kettlebell/)

@@ -34,3 +34,9 @@ Karena posisi duduk menopang berat badan, sepeda statis sangat cocok untuk:
 Sesuaikan dengan berat badan dan target: sepeda statis vertikal (upright) mirip sepeda biasa, sedangkan recumbent (berbaring) paling nyaman untuk punggung dan lutut. Lihat koleksi [sepeda statis & crosstrainer kami](/kategori/sepeda-statis-and-crosstrainer/) dan [semua produk](/produk/).
 
 Ada pertanyaan soal spesifikasi atau stok? [Hubungi kami di WhatsApp](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20bertanya%20tentang%20sepeda%20statis) — balasan cepat di jam kerja.
+
+## Artikel Terkait
+
+- [Cara Memilih Sepeda Statis](/panduan/cara-memilih-sepeda-statis/)
+- [Crosstrainer vs Sepeda Statis](/panduan/crosstrainer-vs-sepeda-statis/)
+- [Alat Fitness Turunkan Berat Badan](/panduan/alat-fitness-turunkan-berat-badan/)

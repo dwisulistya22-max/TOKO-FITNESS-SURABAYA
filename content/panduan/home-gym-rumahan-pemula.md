@@ -39,3 +39,9 @@ Semua bisa dilihat di [katalog home gym & bench press](/kategori/home-gym-and-be
 Home gym tidak harus mahal: mulai dari lantai karet, dumbbell, dan bench — tiga hal itu sudah menutup80% kebutuhan latihan pemula. Tambah alat bertahap mengikuti target Anda.
 
 Butuh rekomendasi paket home gym sesuai budget? [Chat WhatsApp kami](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20ingin%20paket%20home%20gym) — kami bantu susunkan daftarnya.
+
+## Artikel Terkait
+
+- [Home Gym Ruang Sempit](/panduan/home-gym-ruang-sempit/)
+- [Gym Rumah Budget5 Juta](/panduan/gym-rumahan-budget-5-juta/)
+- [Cara Memilih Dumbbell](/panduan/cara-memilih-dumbbell/)

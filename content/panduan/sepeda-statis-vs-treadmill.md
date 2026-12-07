@@ -31,3 +31,9 @@ Dua alat kardio paling populer untuk rumah: **sepeda statis** dan **treadmill**.
 Banyak rumah memadukan: sepeda untuk hari ringan, treadmill untuk hari intensif. Kalau budget terbatas, mulai dulu dari satu — paling sesuai gaya latihan Anda. Stok lengkap di [kategori sepeda statis](/kategori/sepeda-statis-and-crosstrainer/) dan [kategori treadmill](/kategori/treadmill/).
 
 Masih bingung? Tanya tim kami via [WhatsApp](https://wa.me/6281332345448?text=Halo%20Toko%20Fitness%20Surabaya%2C%20saya%20bingung%20pilih%20sepeda%20statis%20atau%20treadmill) — bantu pilih sesuai ruangan dan budget.
+
+## Artikel Terkait
+
+- [Cara Memilih Sepeda Statis](/panduan/cara-memilih-sepeda-statis/)
+- [Crosstrainer vs Sepeda Statis](/panduan/crosstrainer-vs-sepeda-statis/)
+- [Alat Fitness Turunkan Berat Badan](/panduan/alat-fitness-turunkan-berat-badan/)
